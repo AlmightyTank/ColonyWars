@@ -1,29 +1,9 @@
 # Colony Wars
 
-A traditional ant-colony RTS inspired by classic base-building strategy games. Build your colony, command your swarm, conquer the backyard.
+A traditional ant-colony RTS. Build your colony, command your swarm, conquer the backyard.
 
-## Product direction (v0.0)
-- Godot 4 native 2D, fixed overhead camera, detailed naturalistic sprites and terrain; classic right-hand production sidebar.
-- Windows first; skirmish against AI first. Target matches 15–30 minutes.
-- Food is the only spendable resource; finite deposits, worker collection and drop-off. Nurseries expand population capacity.
-- Initial match: one Queen's Nest, 1,000 food, five workers, two soldiers, 25 population capacity per colony. Destroy the opposing Queen's Nest to win.
-- Initial roster: worker, scout, soldier, acid spitter; core structures: nest, food storage, brood chamber, nursery. All provisional balance values.
-- One faction with two team colors first; black, fire and carpenter ant factions later. No underground simulation or individual hunger.
-- Fixed-step simulation, validated commands shared by human and AI, data-driven unit definitions, spatial queries and shared pathfinding where appropriate. Performance target: 200 active ants in first skirmish; 1,000 stress-test target, not yet measured.
+Godot 4 native 2D, detailed naturalistic art, classic RTS controls, food economy and skirmish-first development. Windows first. Start with one faction and two team colors; add unique factions after the core game works.
 
-## Roadmap
-| Version | Scope |
-|---|---|
-| 0.0 | Design |
-| 0.1 | Engine, art foundations, RTS controls, navigation, interface and performance |
-| 0.2 | Economy |
-| 0.3 | Construction and production |
-| 0.4 | Combat and technology |
-| 0.5 | AI and skirmish |
-| 0.6 | Factions |
-| 0.7 | Maps and hazards |
-| 0.8 | Multiplayer |
-| 0.9 | Campaign and polish |
-| 1.0 | Release |
+See [development guide](docs/DEVELOPMENT.md) for setup, smoke tests and Windows export. v0.1A is an engine launch screen, not a playable RTS.
 
-Development is slice-based. CI and portable Windows builds are planned from v0.1A. No implemented gameplay is claimed in this design baseline.
+Roadmap: v0.1 engine and controls; v0.2 economy; v0.3 construction; v0.4 combat; v0.5 AI skirmish; v0.6 factions; v0.7 maps; v0.8 multiplayer; v0.9 campaign and polish; v1.0 release. Initial design remains in the v0.0 baseline commit.
