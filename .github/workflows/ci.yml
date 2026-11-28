@@ -1,0 +1,63 @@
+name: Colony Wars CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify-and-build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GODOT_VERSION: 4.5.1
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Godot editor
+        shell: bash
+        run: |
+          set -euo pipefail
+          asset="Godot_v${GODOT_VERSION}-stable_linux.x86_64"
+          base="https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}-stable"
+          curl --fail --location --retry 3 "$base/$asset.zip" -o "$RUNNER_TEMP/godot.zip"
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot"
+          chmod +x "$RUNNER_TEMP/godot/$asset"
+          echo "GODOT=$RUNNER_TEMP/godot/$asset" >> "$GITHUB_ENV"
+      - name: Import and smoke test
+        shell: bash
+        run: |
+          set -euo pipefail
+          check() {
+            "$GODOT" --headless --path . "$@" 2>&1 | tee "$RUNNER_TEMP/godot-check.log"
+            if grep -Eq 'SCRIPT ERROR:|Parse Error:|^ERROR:' "$RUNNER_TEMP/godot-check.log"; then
+              exit 1
+            fi
+          }
+          check --editor --import --quit
+          check --script res://tests/smoke.gd
+          check --quit-after 10
+      - name: Install Windows release export template
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}-stable"
+          curl --fail --location --retry 3 "$base/Godot_v${GODOT_VERSION}-stable_export_templates.tpz" -o "$RUNNER_TEMP/templates.tpz"
+          target="$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable"
+          mkdir -p "$target"
+          unzip -j "$RUNNER_TEMP/templates.tpz" templates/windows_release_x86_64.exe templates/version.txt -d "$target"
+      - name: Export Windows portable build
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/windows
+          "$GODOT" --headless --path . --export-release "Windows Desktop" build/windows/ColonyWars.exe 2>&1 | tee "$RUNNER_TEMP/export.log"
+          if grep -Eq 'SCRIPT ERROR:|Parse Error:|^ERROR:' "$RUNNER_TEMP/export.log"; then exit 1; fi
+          test -s build/windows/ColonyWars.exe
+          file build/windows/ColonyWars.exe | grep -q 'PE32+'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ColonyWars-Windows-x64
+          path: build/windows/ColonyWars.exe
+          if-no-files-found: error
+          retention-days: 14
