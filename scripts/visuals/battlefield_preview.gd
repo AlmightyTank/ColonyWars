@@ -1,5 +1,5 @@
 extends Node2D
-## A deterministic art showcase, deliberately independent of future game logic.
+## Owns the battlefield and fixed-step unit command boundary.
 const DIRT = preload("res://assets/terrain/dirt.svg")
 const MOSS = preload("res://assets/terrain/moss.svg")
 const ROCK = preload("res://assets/props/rock.svg")
@@ -10,6 +10,8 @@ const BERRY = preload("res://assets/props/berry.svg")
 const NEST = preload("res://assets/props/nest.svg")
 const ANT = preload("res://scripts/visuals/ant_preview.gd")
 const FIELD_SIZE := Vector2(1280, 720)
+const MOVE_BOUNDS := Rect2(20, 20, 1240, 680)
+var units: Dictionary = {}
 const TEAM_COLORS := [Color("#77b0ec"), Color("#e86e53")]
 
 func _ready() -> void:
@@ -54,6 +56,8 @@ func _ready() -> void:
 		for i in range(18):
 			var ant = ANT.new()
 			ant.name = "Team%dAnt%02d" % [team, i]
+			ant.unit_id = team * 18 + i
+			ant.team_id = team
 			ant.is_soldier = i >= 6
 			ant.team_color = TEAM_COLORS[team]
 			ant.phase = rng.randf_range(0, TAU)
@@ -62,6 +66,7 @@ func _ready() -> void:
 			var x := 305.0 + column * 47.0 if team == 0 else 975.0 - column * 47.0
 			ant.home = Vector2(x + rng.randf_range(-7, 7), 340.0 + row * 54.0 + rng.randf_range(-8, 8))
 			ants.add_child(ant)
+			units[ant.unit_id] = ant
 
 func _stamp(parent: Node2D, art: Texture2D, at: Vector2, size: float, angle: float = 0.0) -> void:
 	var sprite := Sprite2D.new()
@@ -70,3 +75,40 @@ func _stamp(parent: Node2D, art: Texture2D, at: Vector2, size: float, angle: flo
 	sprite.rotation = angle
 	sprite.scale = Vector2.ONE * size
 	parent.add_child(sprite)
+
+func _physics_process(delta: float) -> void:
+	step_units(delta)
+
+func step_units(delta: float) -> void:
+	for ant in units.values():
+		ant.state.step(delta)
+		ant.sync_visual(delta)
+
+func friendly_ids(team: int) -> Array[int]:
+	var ids: Array[int] = []
+	for id in units:
+		if units[id].state.team_id == team:
+			ids.append(id)
+	ids.sort()
+	return ids
+
+func issue_move(team: int, ids: Array[int], destination: Vector2) -> int:
+	if not destination.is_finite():
+		return 0
+	var accepted := 0
+	var seen: Dictionary = {}
+	for id in ids:
+		if seen.has(id) or not units.has(id):
+			continue
+		seen[id] = true
+		var ant = units[id]
+		if ant.state.team_id != team:
+			continue
+		ant.state.move_to(destination, MOVE_BOUNDS)
+		accepted += 1
+	return accepted
+
+func issue_stop(team: int, ids: Array[int]) -> void:
+	for id in ids:
+		if units.has(id) and units[id].state.team_id == team:
+			units[id].state.stop()

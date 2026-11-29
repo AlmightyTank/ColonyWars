@@ -10,6 +10,6 @@ All artwork in assets/terrain, assets/ants and assets/props in this slice consis
 | Ants | 128 x 128 | worker and soldier, four directional-rotation-ready gait frames each |
 | Props | 128 x 128 | rock, leaf, twig, seed pile, strawberry, nest mound |
 
-Godot imports SVGs as textures; no runtime vector renderer or external asset dependencies. The preview uses one repeated soil texture, deterministic prop placement, 36 animated actors and blue/red ring markers. Preview paths are cosmetic and not a simulation, gathering system or combat feature. All art can be replaced with higher-detail painted or pre-rendered sprites without changing the intended game rules.
+Godot imports SVGs as textures; no runtime vector renderer or external asset dependencies. The preview uses one repeated soil texture, deterministic prop placement, 36 animated actors and blue/red ring markers. From v0.1C, sprites follow fixed-step movement state and the blue team responds to player orders. Gathering and combat are not yet implemented. All art can be replaced with higher-detail painted or pre-rendered sprites without changing the intended game rules.
 
 Manual acceptance: launch the Windows build; confirm the battlefield fills the viewport, textures are readable, no visible severe tiling seams, team rings are distinct, both castes animate, and there is no clipping of the title/footer at 1280 x 720. This is a stylized layered first pass, not the photorealistic quality of the concept. Visual acceptance and frame rate still need to be measured on Windows.
