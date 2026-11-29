@@ -1,49 +1,77 @@
-[gd_scene format=3]
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/visuals/battlefield_preview.gd" id="1"]
 
 [node name="Main" type="Control"]
-layout_mode=3
-anchors_preset=15
-anchor_right=1.0
-anchor_bottom=1.0
-grow_horizontal=2
-grow_vertical=2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
-[node name="Backdrop" type="ColorRect" parent="."]
-layout_mode=1
-anchors_preset=15
-anchor_right=1.0
-anchor_bottom=1.0
-grow_horizontal=2
-grow_vertical=2
-color=Color(0.10, 0.14, 0.11, 1)
-mouse_filter=2
+[node name="Battlefield" type="Node2D" parent="."]
+script = ExtResource("1")
+
+[node name="Header" type="ColorRect" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+offset_bottom = 93.0
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(0.065, 0.085, 0.068, 0.94)
 
 [node name="Center" type="CenterContainer" parent="."]
-layout_mode=1
-anchors_preset=15
-anchor_right=1.0
-anchor_bottom=1.0
-grow_horizontal=2
-grow_vertical=2
+layout_mode = 1
+anchor_right = 1.0
+offset_bottom = 90.0
+grow_horizontal = 2
+mouse_filter = 2
 
 [node name="Stack" type="VBoxContainer" parent="Center"]
-layout_mode=2
-theme_override_constants/separation=14
+layout_mode = 2
+theme_override_constants/separation = 1
+mouse_filter = 2
 
 [node name="Title" type="Label" parent="Center/Stack"]
-layout_mode=2
-theme_override_font_sizes/font_size=52
-text="COLONY WARS"
-horizontal_alignment=1
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.91, 0.79, 1)
+theme_override_font_sizes/font_size = 33
+text = "COLONY WARS"
+horizontal_alignment = 1
 
 [node name="Tagline" type="Label" parent="Center/Stack"]
-layout_mode=2
-theme_override_font_sizes/font_size=22
-text="Build your colony. Command your swarm."
-horizontal_alignment=1
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "Build your colony. Command your swarm."
+horizontal_alignment = 1
 
 [node name="Status" type="Label" parent="Center/Stack"]
-layout_mode=2
-theme_override_colors/font_color=Color(0.72, 0.79, 0.65, 1)
-text="v0.1A — Engine foundation"
-horizontal_alignment=1
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.79, 0.65, 1)
+text = "v0.1B — Battlefield art preview"
+horizontal_alignment = 1
+
+[node name="Footer" type="ColorRect" parent="."]
+layout_mode = 1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -35.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0.065, 0.085, 0.068, 0.87)
+
+[node name="FooterText" type="Label" parent="Footer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 15
+text = "THE BACKYARD  /  2 colonies · 36 animated ants  /  Visual prototype — controls arrive in v0.1C"
+horizontal_alignment = 1
+vertical_alignment = 1
