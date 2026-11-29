@@ -15,8 +15,10 @@ Install matching official export templates, create build/windows, and run:
 
 CI is configured to import, run smoke checks, export a portable x86-64 Windows executable, and upload it as an Actions artifact. A Windows launch test remains a separate manual acceptance check. No installer or signing at this stage.
 
+## v0.1B — graphical foundation
+Launch the project to see the deterministic backyard art showcase. See [ART.md](ART.md) for asset provenance and visual acceptance. The smoke test now covers terrain, props, two castes, 36 preview actors and animation. The ants follow cosmetic preview paths only; there are no player orders or combat yet.
+
 ## Next slices
-- v0.1B: original or appropriately licensed detailed top-down terrain and ant sprite assets; record provenance and license before importing.
 - v0.1C: camera, unit selection and movement.
 - v0.1D: navigation, group movement and avoidance.
 - v0.1E: RTS interface and minimap.
